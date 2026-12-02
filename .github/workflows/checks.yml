@@ -50,6 +50,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: tools/ci/check-release-assets.sh latest
 
+      # The release workflow's notes check runs only on a tag, so its rules are
+      # proved here on made-up notes and a made-up zip on every run.
+      - name: Release notes check self-test
+        run: tools/ci/test-check-release-body.sh
+
       - name: Shell scripts parse clean
         run: |
           for f in tools/ci/*.sh; do bash -n "$f"; echo "OK $f"; done

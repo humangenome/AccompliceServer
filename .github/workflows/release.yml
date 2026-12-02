@@ -88,18 +88,28 @@ jobs:
 
       # The CHANGELOG is the record. A body edited by hand on the release page
       # drifts from it, so the published body must equal the extracted one.
+      # One line may be added below the rule once the zip exists: the link to
+      # the VirusTotal scan of the mod file, which the README promises on every
+      # release. It must name the Accomplice.dll inside this release's zip
+      # (tools/ci/check-release-body.sh).
       - name: Assert release body matches CHANGELOG
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          published=$(gh release view "${TAG}" --json body --jq .body | tr -d '\r' | sed -e 's/[[:space:]]*$//')
-          expected=$(sed -e 's/[[:space:]]*$//' release-body.md)
-          if [ "${published}" != "${expected}" ]; then
-            echo "::error::the release body differs from the CHANGELOG section for ${TAG#v}; fix CHANGELOG.md and copy release-body.md onto the release"
-            diff <(printf '%s\n' "${expected}") <(printf '%s\n' "${published}") || true
+          gh release view "${TAG}" --json body --jq .body > published-body.md
+          zip_arg=()
+          if grep -qi virustotal published-body.md; then
+            mkdir vt-zip
+            if ! gh release download "${TAG}" --pattern "AccompliceServer-${TAG#v}.zip" --dir vt-zip; then
+              echo "::error::the notes link a VirusTotal scan, but AccompliceServer-${TAG#v}.zip is not attached to ${TAG}"
+              exit 1
+            fi
+            zip_arg=("vt-zip/AccompliceServer-${TAG#v}.zip")
+          fi
+          if ! tools/ci/check-release-body.sh release-body.md published-body.md "${zip_arg[@]}"; then
+            echo "::error::the release notes of ${TAG} fail the CHANGELOG check (reason above)"
             exit 1
           fi
-          echo "release body matches CHANGELOG"
 
       # Hosts install the zip on this release by its name and hash. When the
       # release owner attached the files before pushing the tag, they are
