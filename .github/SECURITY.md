@@ -13,7 +13,7 @@ Include:
 - A description of the vulnerability
 - Steps to reproduce
 - Affected side (server / player's game / configuration)
-- Accomplice version (the release tag, e.g. `v0.1.1`)
+- Accomplice version (the release tag, e.g. `v0.2.15`)
 - Whether the issue is currently being exploited
 
 Reports are acknowledged within 72 hours and triaged within 7 days.

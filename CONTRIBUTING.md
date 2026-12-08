@@ -1,7 +1,5 @@
 # Contributing to AccompliceServer
 
-Short and to the point.
-
 ## Where to report
 
 The server and the player mod are the same file, so bugs in either one go to [this repo's issues](https://github.com/HumanGenome/AccompliceServer/issues): a server that will not start, saves, ports, the status check and settings, and also joining, chat, voice and the co-op itself in a player's game.
@@ -12,7 +10,7 @@ If your issue is about a server you rent (the control panel, billing or support)
 
 Open an issue using the **Bug report** template. Include:
 
-- The Accomplice version (the release tag, e.g. `v0.1.1`, or the version the server's log prints)
+- The Accomplice version (the release tag, e.g. `v0.2.15`, or the version the server's log prints)
 - Your Probably Stolen build (Steam build ID if you know it)
 - Host OS, if it happened on a server
 - Steps to reproduce
@@ -29,22 +27,22 @@ Do not open a public issue. See [SECURITY.md](.github/SECURITY.md).
 
 ## Changelog
 
-`CHANGELOG.md` is load-bearing, not decoration. The release workflow extracts the section for the tag being released and publishes it verbatim as the release body, so:
+Each release's notes are its `CHANGELOG.md` section, and the release workflow checks that they match, so:
 
 - Every release needs a `## [x.y.z] - YYYY-MM-DD` section before it can be tagged
 - Components are `### Server` and `### Client`, and nothing else
 - Change types are `#### Added`, `#### Changed`, `#### Fixed`, `#### Removed`, in that order, and only the ones that apply
 - Plain bullets. No bold lead-ins except a literal `**Breaking:**`, no emoji, no marketing language, no internal references
 
-`tools/ci/lint-release-notes.sh` enforces all of it, and `.github/workflows/checks.yml` runs it on every push, so a bad section fails on the commit that wrote it, not on the tag that would have published it.
+`tools/ci/lint-release-notes.sh` enforces all of it, and `.github/workflows/checks.yml` runs it on every push, so a bad section fails on the commit that wrote it, before any release is made.
 
 ## Version numbers
 
 The tag, the newest CHANGELOG heading and the version inside the release zip must all agree. `tools/ci/assert-version.sh` checks the first two and `tools/ci/verify-server-zip.sh` the zip. Run both locally before tagging:
 
 ```
-tools/ci/assert-version.sh --tag v0.1.1
-tools/ci/verify-server-zip.sh AccompliceServer-0.1.1.zip 0.1.1 checksums.txt
+tools/ci/assert-version.sh --tag v0.2.15
+tools/ci/verify-server-zip.sh AccompliceServer-0.2.15.zip 0.2.15 checksums.txt
 ```
 
 ## Pull requests

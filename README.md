@@ -60,6 +60,8 @@ You need a Windows PC that players can reach (a public IP and one open TCP port,
 
 5. Allow the port through Windows Firewall, and forward it on your router if the PC is behind one. Players join with your public IP and the port.
 
+Other mods can save files outside the shop's data folder. Servers on the same Windows account share those files, and backups of the data folder don't include them.
+
 Scenario, difficulty, voice chat, saves and backups are in [docs/settings.md](docs/settings.md). Commands and the status check are in [docs/status-and-commands.md](docs/status-and-commands.md).
 
 ## Server list
