@@ -6,6 +6,30 @@ Each version is split into **Server** (AccompliceServer, the Accomplice mod runn
 
 ## [Unreleased]
 
+## [0.2.15] - 2026-12-08
+
+Probably Stolen's December 10 update blocks Accomplice 0.2.14 and older. Accomplice 0.2.15 follows the game's new mod rules. Steam updates players' copies by itself. If you host your own server, download the new server zip before you update the game.
+
+### Server
+
+#### Added
+
+- If Probably Stolen turns off Accomplice while a server is running, the server stops and keeps its last save. It saves first when the game allows it.
+- The server zip includes the MIT license.
+
+#### Changed
+
+- If a server can't keep the shop's save in its own data folder, it doesn't start and its log says why.
+- Other mods can now save files outside the shop's data folder.
+
+### Client
+
+#### Changed
+
+- The Join, About, Server list, Mods and update windows use plainer words and close with their X.
+- When you can't join over a version, the message says who has to update and how.
+- The new join and chat messages are translated into Chinese and Russian.
+
 ## [0.2.14] - 2026-11-19
 
 Fewer shop reloads: looking at the Clientele board before opening, or coming back from a night out with the same items in another order, no longer reloads your shop. A mod that adds buttons to a machine no longer makes players press the wrong button. Joining a wrong address now tells you so.
