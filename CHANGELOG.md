@@ -6,6 +6,23 @@ Each version is split into **Server** (AccompliceServer, the Accomplice mod runn
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-12
+
+Fixes Ruined Machines from Probably Stolen 1.0.1 in co-op.
+
+### Client
+
+#### Fixed
+
+- Opening a Ruined Machine no longer puts players out of step. Everyone sees the same parts inside, and tools work on them.
+- A closed shop's shutter no longer shows as open for players who joined or reloaded after it closed.
+
+### Server
+
+#### Fixed
+
+- The server fills a Ruined Machine when a player first opens it. Update the server too: on a 0.2.16 server, a Ruined Machine opens empty.
+
 ## [0.2.16] - 2026-12-11
 
 Made for Probably Stolen 1.0.1, The Junker update.
