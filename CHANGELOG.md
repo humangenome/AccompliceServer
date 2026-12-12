@@ -6,6 +6,23 @@ Each version is split into **Server** (AccompliceServer, the Accomplice mod runn
 
 ## [Unreleased]
 
+## [0.2.16] - 2026-12-11
+
+Made for Probably Stolen 1.0.1, The Junker update.
+
+### Client
+
+#### Fixed
+
+- Accomplice loads again on Probably Stolen 1.0.1. The update's stricter mod checks turned 0.2.15 off.
+- The Mods menu no longer shows a version warning on Accomplice.
+
+### Server
+
+#### Fixed
+
+- Runs on Probably Stolen 1.0.1.
+
 ## [0.2.15] - 2026-12-08
 
 Probably Stolen's December 10 update blocks Accomplice 0.2.14 and older. Accomplice 0.2.15 follows the game's new mod rules. Steam updates players' copies by itself. If you host your own server, download the new server zip before you update the game.
