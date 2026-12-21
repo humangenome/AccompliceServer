@@ -6,6 +6,24 @@ Each version is split into **Server** (AccompliceServer, the Accomplice mod runn
 
 ## [Unreleased]
 
+## [0.2.20] - 2026-12-21
+
+Fixes three co-op problems with things added in Probably Stolen 1.0.1.
+
+### Client
+
+#### Fixed
+
+- Opening the Hidden Stash at the Dumping Ground no longer puts players out of step. Everyone sees the same items inside, and they can be taken out.
+- The Out of Stock Neon Sign now keeps away the customers you turn off, and your choices stay after a reload. Its window opens only for the player using it.
+- Choosing a recipe on the Programmable 3D Printer Chip now changes what the 3D printer makes for everyone, and Delete and Scan All Owned Chips stick after a reload. Its window opens only for the player using it.
+
+### Server
+
+#### Fixed
+
+- The server fills the Hidden Stash when a player first opens it, keeps the Out of Stock Neon Sign's choices for everyone, and runs the Programmable 3D Printer Chip's buttons for everyone. Update the server too: on an older server the stash opens without the items it hides, the sign's choices are not kept, and the chip's buttons do nothing.
+
 ## [0.2.18] - 2026-12-12
 
 Fixes Ruined Machines from Probably Stolen 1.0.1 in co-op.
