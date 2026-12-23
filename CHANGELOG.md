@@ -6,6 +6,20 @@ Each version is split into **Server** (AccompliceServer, the Accomplice mod runn
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-23
+
+Made for Probably Stolen 1.0.2, the Xmas update.
+
+### Server
+
+#### Fixed
+
+- Players on 1.0.2 can join again. Update the game on the server PC too.
+- Fixes the server losing your shop's save on 1.0.2. Already on 1.0.2? Stop the server in the morning, before anyone opens the shop, then update.
+- Shop gone? Stop the server and copy its `data` folder. The newest `save_1_day` file from your old shop, renamed to `save_1.es3`, brings that morning back.
+- The shop saves after each night, as before. Stopping the server during the day goes back to that morning. In co-op, the game's autosave, Save Game button and F5 don't save it.
+- Players keep the Accomplice they have. 0.2.20 joins a 0.2.22 server.
+
 ## [0.2.20] - 2026-12-21
 
 Fixes three co-op problems with things added in Probably Stolen 1.0.1.
