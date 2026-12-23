@@ -1,4 +1,11 @@
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/accomplice-logo-dark.png">
+    <img src="docs/images/accomplice-logo-light.png" alt="Accomplice" width="400">
+  </picture>
+</p>
+
+<p align="center">
   <a href="#host-your-own"><img src="https://img.shields.io/badge/Platform-Windows_10%2F11%2FServer-blue.svg" alt="Platform"></a>
   <a href="https://store.steampowered.com/app/4348910/"><img src="https://img.shields.io/badge/Game-Probably_Stolen-d6336c.svg" alt="Game"></a>
   <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3832445441"><img src="https://img.shields.io/badge/Player_Mod-Steam_Workshop-brightgreen.svg" alt="Player mod"></a>
