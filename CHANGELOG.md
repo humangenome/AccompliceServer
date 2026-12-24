@@ -6,6 +6,32 @@ Each version is split into **Server** (AccompliceServer, the Accomplice mod runn
 
 ## [Unreleased]
 
+## [0.2.23] - 2026-12-24
+
+The Christmas Eve gift no longer reloads your shop. You can also buy from every page of a seller's stock, keep the goods from a gun order and start a Junker run.
+
+### Client
+
+#### Fixed
+
+- The Christmas Eve gift now follows the server's date for everyone. Before, the shop kept reloading when a player's PC had another date than the server.
+- You can buy from every page of a seller's stock. Before, buying from page 2 or later failed and reloaded your shop.
+- Goods you collect with Take Items for a gun order now stay in the shop. Before, they were gone once the customer left.
+- Give 25% Discount on a faction gun order now counts when you deliver the gun.
+- Upgrades bought in the Makeshift Generator's window now count for everyone in the shop.
+- A group of items you turn with Q or E now lands turned.
+
+### Server
+
+#### Added
+
+- A server can start a Junker run: set `newRun.scenario` to `JUNKER` in `server.json`.
+
+#### Changed
+
+- Update the server and every player. With an older Accomplice on the server or in the shop you can still play together, but stock page arrows and gun orders paid in goods stay off.
+- Once one of those has been used, a player with an older Accomplice can't join.
+
 ## [0.2.22] - 2026-12-23
 
 Made for Probably Stolen 1.0.2, the Xmas update.
